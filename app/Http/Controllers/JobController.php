@@ -6,14 +6,15 @@ use App\Models\JobVacancy as Job;
 use App\Imports\JobsImport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class JobController extends Controller
 {
     public function index(Request $request)
     {
-        $search = $request->input('search');
+        $search = JobVacancy::all();
 
-        $jobs = Job::paginate();
+        $jobs = Job::paginate(10);
 
         return view('jobs.index', compact('jobs', 'search'));
     }

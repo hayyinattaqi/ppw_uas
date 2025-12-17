@@ -44,3 +44,5 @@ Route::get('/admin', function () {
 Route::get('/admin/jobs', [JobController::class, 'adminIndex'])
     ->middleware(['auth', 'isAdmin'])
     ->name('admin.jobs');
+
+

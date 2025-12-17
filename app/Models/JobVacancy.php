@@ -14,5 +14,11 @@ class JobVacancy extends Model
     /**
      * Mass assignable columns for job vacancies.
      */
-    protected $fillable = [];
+    protected $fillable = [
+        'judul',
+        'perusahaan',
+        'lokasi',
+        'gaji',
+        'logo',
+    ];
 }
